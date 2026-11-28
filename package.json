@@ -1,0 +1,17 @@
+{
+  "name": "nihad-idelah-full-stack-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "seed:admin": "npm run seed:admin --prefix server",
+    "test": "npm test --prefix server",
+    "test:e2e": "npm run test:e2e --prefix server"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
