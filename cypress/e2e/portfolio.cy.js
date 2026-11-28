@@ -28,6 +28,9 @@ describe('Portfolio release', () => {
     cy.contains('Cypress Project Updated').should('not.exist');
     cy.contains('button', 'Sign out').click();
     cy.location('pathname').should('eq', '/');
+    cy.contains('button', 'Sign in to portfolio').should('be.visible');
+    cy.visit('/projects');
+    cy.location('pathname').should('eq', '/signin');
   });
 
   it('registers a read-only viewer and opens each portfolio section', () => {
