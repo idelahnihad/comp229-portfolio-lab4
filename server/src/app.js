@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
@@ -18,7 +20,7 @@ app.use(
   cors({
     origin(origin, callback) {
       if (!origin || origins.includes(origin)) return callback(null, true);
-      return callback(new Error('This origin is not allowed by CORS.'));
+      return callback(null, false);
     },
   }),
 );
@@ -31,6 +33,19 @@ app.use('/auth', authRoutes);
 app.use('/api/contacts', resourceRouter(Contact, 'contact', contactRules));
 app.use('/api/education', resourceRouter(Education, 'education', educationRules));
 app.use('/api/projects', resourceRouter(Project, 'project', projectRules));
+
+const dist = fileURLToPath(new URL('../../client/dist/', import.meta.url));
+app.use(['/auth', '/api'], notFound);
+app.use('/assets', express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y' }));
+app.use('/assets', notFound);
+app.use(express.static(dist, { index: false }));
+app.get(/^(?!.*\.[^/]+$).*/, (req, res, next) => {
+  if (!req.accepts('html')) return next();
+  res.sendFile('index.html', { root: dist, headers: { 'Cache-Control': 'no-cache' } }, (error) => {
+    if (error?.code === 'ENOENT') return next();
+    if (error) next(error);
+  });
+});
 
 app.use(notFound);
 app.use(errorHandler);

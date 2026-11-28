@@ -1,12 +1,13 @@
 import mongoose from 'mongoose';
 import app from './app.js';
-import { config } from './config.js';
+import { assertProductionConfig, config } from './config.js';
 import { connectDatabase } from './db.js';
 
 let server;
 
 async function start() {
   try {
+    assertProductionConfig();
     await connectDatabase();
     server = app.listen(config.port, () => {
       console.log(`Portfolio API listening on http://localhost:${config.port}`);

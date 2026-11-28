@@ -9,9 +9,15 @@
     "start": "npm run start --prefix server",
     "seed:admin": "npm run seed:admin --prefix server",
     "test": "npm test --prefix server",
-    "test:e2e": "npm run test:e2e --prefix server"
+    "test:e2e": "npm run test:e2e --prefix server",
+    "test:unit": "npm run test:unit --prefix client",
+    "test:cypress": "npm run build && node server/scripts/run-cypress.mjs",
+    "test:performance": "node server/scripts/measure-home.mjs"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "cypress": "14.5.4"
   }
 }

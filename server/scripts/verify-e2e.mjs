@@ -118,7 +118,7 @@ try {
   await page.goto('http://127.0.0.1:7100/', { waitUntil: 'networkidle' });
   await page.getByRole('heading', { name: 'Nihad Idelah', exact: true }).waitFor();
   await screenshot(page, '01-home.png');
-  checks.push('Home page renders Nihad Idelah');
+  checks.push('Home page renders Nihad Idelah ');
 
   await page.getByRole('button', { name: 'Sign in', exact: true }).first().click();
   await page.getByLabel('Email address').fill('admin@nihadportfolio.com');

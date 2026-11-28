@@ -1,28 +1,32 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
-import ContactsPage from './pages/ContactsPage';
-import EducationPage from './pages/EducationPage';
 import HomePage from './pages/HomePage';
-import NotFoundPage from './pages/NotFoundPage';
-import ProjectsPage from './pages/ProjectsPage';
-import SignInPage from './pages/SignInPage';
-import SignUpPage from './pages/SignUpPage';
+
+const ContactsPage = lazy(() => import('./pages/ContactsPage'));
+const EducationPage = lazy(() => import('./pages/EducationPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const SignInPage = lazy(() => import('./pages/SignInPage'));
+const SignUpPage = lazy(() => import('./pages/SignUpPage'));
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<HomePage />} />
-        <Route path="signin" element={<SignInPage />} />
-        <Route path="signup" element={<SignUpPage />} />
-        <Route element={<ProtectedRoute />}>
-          <Route path="contacts" element={<ContactsPage />} />
-          <Route path="education" element={<EducationPage />} />
-          <Route path="projects" element={<ProjectsPage />} />
+    <Suspense fallback={<p role="status">Loading page?</p>}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="signin" element={<SignInPage />} />
+          <Route path="signup" element={<SignUpPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="contacts" element={<ContactsPage />} />
+            <Route path="education" element={<EducationPage />} />
+            <Route path="projects" element={<ProjectsPage />} />
+          </Route>
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }

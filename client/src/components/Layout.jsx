@@ -78,7 +78,7 @@ export default function Layout() {
 
       <Box component="footer" sx={{ mt: 8, py: 3, borderTop: '1px solid #dce3df' }}>
         <Container maxWidth="xl" sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, flexWrap: 'wrap' }}>
-          <Typography variant="body2" color="text.secondary">COMP 229 · Web Application Development · Assignment 3</Typography>
+          <Typography variant="body2" color="text.secondary">COMP 229 · Web Application Development · Assignment 4</Typography>
         </Container>
       </Box>
     </Box>

@@ -36,7 +36,7 @@ export default function HomePage() {
         <Container maxWidth="xl" sx={{ py: { xs: 7, md: 11 }, position: 'relative' }}>
           <Grid container spacing={6} alignItems="center">
             <Grid item xs={12} md={8}>
-              <Chip label="COMP 229 · ASSIGNMENT 3" sx={{ bgcolor: 'rgba(216,166,91,.14)', color: '#edc384', fontWeight: 750, mb: 3 }} />
+              <Chip label="COMP 229 · ASSIGNMENT 4" sx={{ bgcolor: 'rgba(216,166,91,.14)', color: '#edc384', fontWeight: 750, mb: 3 }} />
               <Typography variant="h1" sx={{ fontSize: { xs: '3rem', md: '5.2rem' }, lineHeight: 0.98, maxWidth: 850 }}>
                 Nihad Idelah
               </Typography>

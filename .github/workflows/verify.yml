@@ -1,0 +1,38 @@
+name: Verify portfolio
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+            server/package-lock.json
+      - run: npm ci --prefix client
+      - run: npm ci --prefix server
+      - run: npm run test:unit
+      - run: npm test
+      - uses: cypress-io/github-action@v6
+        with:
+          runTests: false
+      - run: npm run test:cypress
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cypress-evidence
+          path: |
+            cypress/screenshots
+            cypress/videos
