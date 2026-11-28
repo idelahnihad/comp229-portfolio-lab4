@@ -37,3 +37,20 @@ jobs:
           path: |
             cypress/screenshots
             cypress/videos
+
+  deploy:
+    name: Deploy verified main to Render
+    if: github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Trigger Render deploy
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "No Render deploy hook is configured for this repository."
+            exit 0
+          fi
+          curl --fail --silent --show-error --request POST \
+            --output /dev/null --url-query "ref=$GITHUB_SHA" "$RENDER_DEPLOY_HOOK_URL"
