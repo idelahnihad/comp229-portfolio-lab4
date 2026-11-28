@@ -46,6 +46,9 @@ export default function HomePage() {
               <Typography sx={{ color: '#bfd0cf', fontSize: '1.08rem', lineHeight: 1.8, maxWidth: 690, mt: 2.5 }}>
                 A complete MERN portfolio demonstrating API integration, authentication, controlled forms, state management, and database-backed CRUD operations.
               </Typography>
+              <Typography sx={{ color: '#bfd0cf', lineHeight: 1.7, maxWidth: 690, mt: 2 }}>
+                This release adds automated checks for sign-in, viewer permissions, and project updates. The portfolio loads its forms when you open them, so the Home page needs less JavaScript.
+              </Typography>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 4 }}>
                 <Button
                   variant="contained"
