@@ -14,9 +14,9 @@ export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  async function handleSignout() {
-    await signout();
-    navigate('/');
+  function handleSignout() {
+    signout();
+    window.location.replace('/');
   }
 
   return (

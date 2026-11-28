@@ -36,15 +36,11 @@ export function AuthProvider({ children }) {
     return data.user;
   }
 
-  async function signout() {
-    try {
-      await api.get('/auth/signout');
-    } finally {
-      localStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem(USER_KEY);
-      setToken(null);
-      setUser(null);
-    }
+  function signout() {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+    setToken(null);
+    setUser(null);
   }
 
   const value = useMemo(
